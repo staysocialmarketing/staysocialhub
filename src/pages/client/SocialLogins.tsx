@@ -48,7 +48,7 @@ const PLATFORMS: { key: Platform; label: string; color: string; icon: React.Reac
   { key: "instagram", label: "Instagram", color: "bg-gradient-to-br from-purple-500 to-pink-500", icon: <InstagramIcon /> },
   { key: "facebook",  label: "Facebook",  color: "bg-blue-600",                                   icon: <FacebookIcon /> },
   { key: "linkedin",  label: "LinkedIn",  color: "bg-sky-700",                                    icon: <LinkedInIcon /> },
-  { key: "google",    label: "Google",    color: "bg-white border border-gray-200",               icon: <GoogleIcon /> },
+  { key: "google",    label: "Google",    color: "bg-card border border-border",               icon: <GoogleIcon /> },
 ];
 
 // ── Types ─────────────────────────────────────────────────────────────────
@@ -177,8 +177,8 @@ export default function SocialLogins() {
           <Lock className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-1">Social Profile Logins</h1>
-          <p className="text-sm text-gray-500 leading-relaxed max-w-lg">
+          <h1 className="text-2xl font-bold text-foreground mb-1">Social Profile Logins</h1>
+          <p className="text-sm text-muted-foreground leading-relaxed max-w-lg">
             Keep your credentials up to date. All passwords are encrypted and stored securely.
             Passwords are write-only — you can update them but they cannot be read back.
           </p>
@@ -193,25 +193,25 @@ export default function SocialLogins() {
           const isSaving = saveMutation.isPending && saveMutation.variables?.platform === key;
 
           return (
-            <Card key={key} className="border border-gray-200 shadow-sm">
+            <Card key={key} className="border border-border shadow-sm">
               <CardHeader className="pb-3">
                 <div className="flex items-center gap-3">
                   <div className={`h-9 w-9 rounded-lg ${color} flex items-center justify-center text-lg shrink-0`}>
                     {icon}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-gray-900 text-sm">{label}</p>
+                    <p className="font-semibold text-foreground text-sm">{label}</p>
                     {isLoading ? (
-                      <p className="text-xs text-gray-400 mt-0.5">Loading...</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">Loading...</p>
                     ) : loginMeta ? (
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <CheckCircle className="h-3.5 w-3.5 text-green-500 shrink-0" />
-                        <p className="text-xs text-gray-400">Updated {formatDate(loginMeta.updated_at)}</p>
+                        <p className="text-xs text-muted-foreground">Updated {formatDate(loginMeta.updated_at)}</p>
                       </div>
                     ) : (
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <AlertCircle className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-                        <p className="text-xs text-gray-400">Not yet provided</p>
+                        <p className="text-xs text-muted-foreground">Not yet provided</p>
                       </div>
                     )}
                   </div>
@@ -220,7 +220,7 @@ export default function SocialLogins() {
 
               <CardContent className="space-y-3">
                 <div className="space-y-1.5">
-                  <Label htmlFor={`${key}-username`} className="text-xs font-medium text-gray-600">
+                  <Label htmlFor={`${key}-username`} className="text-xs font-medium text-muted-foreground">
                     Username / Email
                   </Label>
                   <Input
@@ -235,8 +235,8 @@ export default function SocialLogins() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor={`${key}-password`} className="text-xs font-medium text-gray-600">
-                    Password {loginMeta?.has_password && <span className="text-gray-400 font-normal">(stored — enter new to update)</span>}
+                  <Label htmlFor={`${key}-password`} className="text-xs font-medium text-muted-foreground">
+                    Password {loginMeta?.has_password && <span className="text-muted-foreground font-normal">(stored — enter new to update)</span>}
                   </Label>
                   <div className="relative">
                     <Input
@@ -251,7 +251,7 @@ export default function SocialLogins() {
                     <button
                       type="button"
                       onClick={() => toggleShow(key)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                       tabIndex={-1}
                     >
                       {state.showPassword
@@ -289,7 +289,7 @@ export default function SocialLogins() {
         })}
       </div>
 
-      <p className="text-xs text-gray-400 text-center">
+      <p className="text-xs text-muted-foreground text-center">
         Credentials are encrypted at rest using AES-256. Nothing is sent over email.
         If you have questions, contact Tristan at Stay Social.
       </p>

@@ -6,7 +6,8 @@
 
 @layer base {
   :root {
-    /* Stay Social Harbour: sand, ink, sea teal, coral for emphasis */
+    /* Light Harbour palette, kept as the fallback. The app runs with class="dark" on <html> (index.html),
+       so the street tokens in .dark below are what people see. Remove that class to go back to light. */
     --background: 0 0% 100%;
     --foreground: 209 32.5% 15.1%;
 
@@ -60,45 +61,51 @@
   }
 
   .dark {
-    --background: 210 25% 9.4%;
+    /* Stay Social street look (Dec 2026): the night paper street of staysocial.ca. Ground, shop-front card, trim, paper cream, window gold. */
+    --background: 198 62.7% 11.6%;
     --foreground: 40 44.7% 90.8%;
 
-    --card: 210 24.4% 16.1%;
+    --card: 197 57.4% 18.4%;
     --card-foreground: 40 44.7% 90.8%;
 
-    --popover: 210 24.4% 16.1%;
+    --popover: 197 57.4% 18.4%;
     --popover-foreground: 40 44.7% 90.8%;
 
     --primary: 177 47.9% 47.5%;
-    --primary-foreground: 210 25% 9.4%;
+    --primary-foreground: 197 66.7% 8.2%;
 
-    --secondary: 210 23.5% 13.3%;
+    --secondary: 197 60.5% 14.9%;
     --secondary-foreground: 40 44.7% 90.8%;
 
-    --muted: 210 23.5% 13.3%;
-    --muted-foreground: 208 10.2% 75.1%;
+    --muted: 197 60.5% 14.9%;
+    --muted-foreground: 197 17.6% 76.7%;
 
-    --accent: 178 41.3% 14.7%;
-    --accent-foreground: 177 60% 72%;
+    --accent: 196 55.9% 23.1%;
+    --accent-foreground: 176 48.8% 66.3%;
 
     --coral: 6 85.1% 68.4%;
-    --coral-foreground: 210 25% 9.4%;
+    --coral-foreground: 197 66.7% 8.2%;
 
-    --destructive: 0 62% 30%;
+    --gold: 35 71.7% 63.9%;
+    --gold-foreground: 197 66.7% 8.2%;
+
+    --destructive: 0 65% 48%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 209 20% 22.5%;
-    --input: 209 20% 22.5%;
+    --border: 196 47.8% 26.3%;
+    --input: 196 47.8% 26.3%;
     --ring: 177 47.9% 47.5%;
 
-    --sidebar-background: 204 29.4% 6.7%;
+    --sidebar-background: 197 66.7% 8.2%;
     --sidebar-foreground: 40 44.7% 90.8%;
     --sidebar-primary: 177 47.9% 47.5%;
-    --sidebar-primary-foreground: 210 25% 9.4%;
-    --sidebar-accent: 210 24.4% 16.1%;
+    --sidebar-primary-foreground: 197 66.7% 8.2%;
+    --sidebar-accent: 197 57.4% 18.4%;
     --sidebar-accent-foreground: 40 44.7% 90.8%;
-    --sidebar-border: 210 24.4% 16.1%;
+    --sidebar-border: 197 60.5% 14.9%;
     --sidebar-ring: 177 47.9% 47.5%;
+
+    color-scheme: dark;
   }
 }
 
@@ -186,4 +193,57 @@
 
 .animate-project-complete {
   animation: project-complete 0.8s ease-out;
+}
+
+/* Fixed Tailwind colours written for a white page (status chips, platform tags). On the street ground they get a lighter
+   ink and a tinted glass fill, in one place. Explicit dark: variants in components still win (utilities come later). */
+@layer base {
+  .dark .text-red-600, .dark .text-red-700, .dark .text-red-800, .dark .text-red-900 { color: #fca5a5; }
+  .dark .bg-red-50, .dark .bg-red-100 { background-color: rgb(239 68 68 / 0.16); }
+  .dark .border-red-200, .dark .border-red-300 { border-color: rgb(239 68 68 / 0.4); }
+  .dark .text-orange-600, .dark .text-orange-700, .dark .text-orange-800, .dark .text-orange-900 { color: #fdba74; }
+  .dark .bg-orange-50, .dark .bg-orange-100 { background-color: rgb(249 115 22 / 0.16); }
+  .dark .border-orange-200, .dark .border-orange-300 { border-color: rgb(249 115 22 / 0.4); }
+  .dark .text-amber-600, .dark .text-amber-700, .dark .text-amber-800, .dark .text-amber-900 { color: #fcd34d; }
+  .dark .bg-amber-50, .dark .bg-amber-100 { background-color: rgb(245 158 11 / 0.16); }
+  .dark .border-amber-200, .dark .border-amber-300 { border-color: rgb(245 158 11 / 0.4); }
+  .dark .text-yellow-600, .dark .text-yellow-700, .dark .text-yellow-800, .dark .text-yellow-900 { color: #fde047; }
+  .dark .bg-yellow-50, .dark .bg-yellow-100 { background-color: rgb(234 179 8 / 0.16); }
+  .dark .border-yellow-200, .dark .border-yellow-300 { border-color: rgb(234 179 8 / 0.4); }
+  .dark .text-green-600, .dark .text-green-700, .dark .text-green-800, .dark .text-green-900 { color: #86efac; }
+  .dark .bg-green-50, .dark .bg-green-100 { background-color: rgb(34 197 94 / 0.16); }
+  .dark .border-green-200, .dark .border-green-300 { border-color: rgb(34 197 94 / 0.4); }
+  .dark .text-emerald-600, .dark .text-emerald-700, .dark .text-emerald-800, .dark .text-emerald-900 { color: #6ee7b7; }
+  .dark .bg-emerald-50, .dark .bg-emerald-100 { background-color: rgb(16 185 129 / 0.16); }
+  .dark .border-emerald-200, .dark .border-emerald-300 { border-color: rgb(16 185 129 / 0.4); }
+  .dark .text-teal-600, .dark .text-teal-700, .dark .text-teal-800, .dark .text-teal-900 { color: #5eead4; }
+  .dark .bg-teal-50, .dark .bg-teal-100 { background-color: rgb(20 184 166 / 0.16); }
+  .dark .border-teal-200, .dark .border-teal-300 { border-color: rgb(20 184 166 / 0.4); }
+  .dark .text-cyan-600, .dark .text-cyan-700, .dark .text-cyan-800, .dark .text-cyan-900 { color: #67e8f9; }
+  .dark .bg-cyan-50, .dark .bg-cyan-100 { background-color: rgb(6 182 212 / 0.16); }
+  .dark .border-cyan-200, .dark .border-cyan-300 { border-color: rgb(6 182 212 / 0.4); }
+  .dark .text-sky-600, .dark .text-sky-700, .dark .text-sky-800, .dark .text-sky-900 { color: #7dd3fc; }
+  .dark .bg-sky-50, .dark .bg-sky-100 { background-color: rgb(14 165 233 / 0.16); }
+  .dark .border-sky-200, .dark .border-sky-300 { border-color: rgb(14 165 233 / 0.4); }
+  .dark .text-blue-600, .dark .text-blue-700, .dark .text-blue-800, .dark .text-blue-900 { color: #93c5fd; }
+  .dark .bg-blue-50, .dark .bg-blue-100 { background-color: rgb(59 130 246 / 0.16); }
+  .dark .border-blue-200, .dark .border-blue-300 { border-color: rgb(59 130 246 / 0.4); }
+  .dark .text-indigo-600, .dark .text-indigo-700, .dark .text-indigo-800, .dark .text-indigo-900 { color: #a5b4fc; }
+  .dark .bg-indigo-50, .dark .bg-indigo-100 { background-color: rgb(99 102 241 / 0.16); }
+  .dark .border-indigo-200, .dark .border-indigo-300 { border-color: rgb(99 102 241 / 0.4); }
+  .dark .text-violet-600, .dark .text-violet-700, .dark .text-violet-800, .dark .text-violet-900 { color: #c4b5fd; }
+  .dark .bg-violet-50, .dark .bg-violet-100 { background-color: rgb(139 92 246 / 0.16); }
+  .dark .border-violet-200, .dark .border-violet-300 { border-color: rgb(139 92 246 / 0.4); }
+  .dark .text-purple-600, .dark .text-purple-700, .dark .text-purple-800, .dark .text-purple-900 { color: #d8b4fe; }
+  .dark .bg-purple-50, .dark .bg-purple-100 { background-color: rgb(168 85 247 / 0.16); }
+  .dark .border-purple-200, .dark .border-purple-300 { border-color: rgb(168 85 247 / 0.4); }
+  .dark .text-fuchsia-600, .dark .text-fuchsia-700, .dark .text-fuchsia-800, .dark .text-fuchsia-900 { color: #f0abfc; }
+  .dark .bg-fuchsia-50, .dark .bg-fuchsia-100 { background-color: rgb(217 70 239 / 0.16); }
+  .dark .border-fuchsia-200, .dark .border-fuchsia-300 { border-color: rgb(217 70 239 / 0.4); }
+  .dark .text-pink-600, .dark .text-pink-700, .dark .text-pink-800, .dark .text-pink-900 { color: #f9a8d4; }
+  .dark .bg-pink-50, .dark .bg-pink-100 { background-color: rgb(236 72 153 / 0.16); }
+  .dark .border-pink-200, .dark .border-pink-300 { border-color: rgb(236 72 153 / 0.4); }
+  .dark .text-rose-600, .dark .text-rose-700, .dark .text-rose-800, .dark .text-rose-900 { color: #fda4af; }
+  .dark .bg-rose-50, .dark .bg-rose-100 { background-color: rgb(244 63 94 / 0.16); }
+  .dark .border-rose-200, .dark .border-rose-300 { border-color: rgb(244 63 94 / 0.4); }
 }

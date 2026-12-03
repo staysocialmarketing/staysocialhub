@@ -60,20 +60,21 @@ type SortDir = "asc" | "desc";
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const CHART_COLORS = [
-  "#C5A258", "#1e3a5f", "#6b8cba", "#e8d5a3", "#8b6914", "#2d5986",
+  "#C5A258", "#5b8fc7", "#6b8cba", "#e8d5a3", "#b08a2e", "#86aede",
   "#a0b4cc", "#f0e6c8", "#4a7399", "#d4aa5f",
 ];
 
 const CATEGORY_COLORS: Record<string, string> = {
   "Software & Tools": "#C5A258",
-  "Advertising": "#1e3a5f",
+  "Advertising": "#5b8fc7",
   "Creative Services": "#6b8cba",
   "Domains & Hosting": "#e8d5a3",
-  "Chargebacks & Credits": "#8b6914",
+  "Chargebacks & Credits": "#b08a2e",
   "Other": "#94a3b8",
 };
 
-const TAB_COLORS = ["#C5A258", "#1e3a5f", "#6b8cba", "#8b6914", "#4a7399", "#2d5986"];
+// Navy and dark gold lightened Dec 2026 so bars and slices read on the night ground.
+const TAB_COLORS = ["#C5A258", "#5b8fc7", "#6b8cba", "#b08a2e", "#4a7399", "#86aede"];
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -241,7 +242,7 @@ function UploadModal({ open, onClose, onUpload, uploading, existingLabels }: Upl
           <Button
             onClick={handleSubmit}
             disabled={!file || uploading}
-            className="bg-[#1e3a5f] hover:bg-[#2d5986] text-white gap-2"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
           >
             {uploading ? <><Loader2 className="h-4 w-4 animate-spin" /> Uploading...</> : "Upload"}
           </Button>
@@ -616,7 +617,7 @@ export default function PremiereExpenses() {
             <p className="font-semibold text-foreground">Upload a GL export to get started</p>
             <p className="text-sm text-muted-foreground mt-1">Drop a QuickBooks GL detail report (.xlsx or .csv)</p>
           </div>
-          <Button onClick={() => setUploadModalOpen(true)} className="gap-2 bg-[#1e3a5f] hover:bg-[#2d5986] text-white">
+          <Button onClick={() => setUploadModalOpen(true)} className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground">
             <Upload className="h-4 w-4" /> Upload GL Export
           </Button>
         </div>

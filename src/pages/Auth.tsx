@@ -1,4 +1,5 @@
 import whiteLogo from "@/assets/mark-dark.svg";
+import streetNight from "@/assets/street-night.webp";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -51,48 +52,39 @@ export default function Auth() {
   };
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center relative overflow-hidden"
-      style={{
-        background:
-          "radial-gradient(ellipse 60% 30% at 50% 0%, hsl(177 48% 30% / 0.45) 0%, transparent 70%), linear-gradient(180deg, hsl(209 32% 15%) 0%, hsl(204 29% 7%) 100%)",
-      }}
-    >
-      {/* Starfield dots */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {Array.from({ length: 120 }).map((_, i) => (
-          <div
-            key={i}
-            className="absolute rounded-full bg-white/30"
-            style={{
-              width: Math.random() * 1.5 + 0.5 + "px",
-              height: Math.random() * 1.5 + 0.5 + "px",
-              top: Math.random() * 100 + "%",
-              left: Math.random() * 100 + "%",
-              opacity: Math.random() * 0.4 + 0.05,
-            }}
-          />
-        ))}
-      </div>
+    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-background py-10">
+      {/* The paper street at night, the same one as staysocial.ca. A still, anchored to the bottom; the sign-in card is the signboard. */}
+      <img
+        src={streetNight}
+        alt=""
+        aria-hidden
+        className="pointer-events-none select-none absolute inset-x-0 bottom-0 w-full min-w-[900px] left-1/2 -translate-x-1/2 max-w-none sm:min-w-0"
+        style={{
+          maskImage: "linear-gradient(180deg, transparent 0, #000 24%)",
+          WebkitMaskImage: "linear-gradient(180deg, transparent 0, #000 24%)",
+        }}
+      />
 
       <div className="w-full max-w-md relative z-10 px-4">
-        {/* Logo & Title */}
-        <div className="text-center mb-10">
-          <img
-            src={whiteLogo}
-            alt="Stay Social"
-            className="h-12 w-12 object-contain mx-auto mb-6"
-          />
-          <h1 className="text-4xl font-bold text-white tracking-tight font-sans">
-            Stay Social <span className="text-primary">HUB</span>
-          </h1>
-          <p className="text-white/50 mt-2 text-sm">
-            Your all-in-one marketing command center
-          </p>
-        </div>
+        {/* Signboard */}
+        <div className="rounded-2xl border border-border bg-sidebar shadow-float p-7 space-y-5">
+          <div className="text-center">
+            <img
+              src={whiteLogo}
+              alt="Stay Social"
+              className="h-11 w-11 object-contain mx-auto mb-4"
+            />
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-gold">Client HUB</p>
+            <h1 className="mt-1 text-4xl font-semibold text-white tracking-tight">
+              Stay Social <span className="text-primary">HUB</span>
+            </h1>
+            <p className="text-white/60 mt-2 text-sm">
+              Your all-in-one marketing command center
+            </p>
+          </div>
 
-        {/* Card */}
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm p-7 space-y-5">
+          <div className="border-t border-border" />
+
           <div className="text-center mb-2">
             <h2 className="text-lg font-semibold text-white">Welcome back</h2>
             <p className="text-white/40 text-sm">
@@ -164,15 +156,15 @@ export default function Auth() {
               </Button>
             </form>
           )}
-        </div>
 
-        <p className="text-center text-xs text-white/25 mt-6">
-          By signing in, you agree to Stay Social's terms of service.
-        </p>
-        <p className="text-center text-xs text-white/25 mt-2 space-x-3">
-          <a href="https://staysocial.ca/privacy-policy" target="_blank" rel="noopener noreferrer" className="hover:text-white/50 transition-colors">Privacy Policy</a>
-          <a href="https://staysocial.ca/terms-of-service" target="_blank" rel="noopener noreferrer" className="hover:text-white/50 transition-colors">Terms of Service</a>
-        </p>
+          <div className="pt-1 text-center text-xs text-white/45 space-y-1.5">
+            <p>By signing in, you agree to Stay Social's terms of service.</p>
+            <p className="space-x-3">
+              <a href="https://staysocial.ca/privacy-policy" target="_blank" rel="noopener noreferrer" className="hover:text-white/80 transition-colors">Privacy Policy</a>
+              <a href="https://staysocial.ca/terms-of-service" target="_blank" rel="noopener noreferrer" className="hover:text-white/80 transition-colors">Terms of Service</a>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -66,7 +66,7 @@ function TemplateGrid({ token, client }: { token: string; client: EmailPreviewCl
             href={`/email-previews/${token}/${template.file}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 w-full bg-gray-900 hover:bg-gray-700 text-white text-xs font-semibold py-2.5 px-4 rounded-lg transition-colors duration-150"
+            className="inline-flex items-center justify-center gap-2 w-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold py-2.5 px-4 rounded-lg transition-colors duration-150"
           >
             View Template
             <ExternalLink className="w-3.5 h-3.5" />
@@ -106,7 +106,7 @@ function StrategyDocsSection({ docs, pathToken }: { docs: StrategyDoc[]; pathTok
               href={`/strategy/${pathToken}/${doc.filename}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 w-full bg-gray-900 hover:bg-gray-700 text-white text-xs font-semibold py-2.5 px-4 rounded-lg transition-colors duration-150"
+              className="inline-flex items-center justify-center gap-2 w-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold py-2.5 px-4 rounded-lg transition-colors duration-150"
             >
               View PDF
               <ExternalLink className="w-3.5 h-3.5" />
@@ -162,7 +162,7 @@ function AdminView() {
           <select
             value={selected}
             onChange={(e) => setSelected(e.target.value)}
-            className="w-full appearance-none bg-white border border-gray-200 rounded-lg px-3 py-2 pr-8 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent cursor-pointer"
+            className="w-full appearance-none bg-card border border-border rounded-lg px-3 py-2 pr-8 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent cursor-pointer"
           >
             {allEntries.map((e) => (
               <option key={e.label} value={e.label}>
@@ -213,7 +213,7 @@ function ClientView() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="w-5 h-5 border-2 border-gray-200 border-t-gray-600 rounded-full animate-spin" />
+        <div className="w-5 h-5 border-2 border-border border-t-gray-600 rounded-full animate-spin" />
       </div>
     );
   }
@@ -231,7 +231,7 @@ function ClientView() {
   if (!emailMatch && !strategyEntry) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mb-4">
+        <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-4">
           <Package className="w-5 h-5 text-muted-foreground" />
         </div>
         <p className="text-sm font-medium text-foreground mb-1">No deliverables yet</p>
