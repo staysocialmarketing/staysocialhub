@@ -51,8 +51,9 @@ export default function Auth() {
     }
   };
 
+  // "dark" on the wrapper keeps the sign-in page on the night street while the app inside runs on the light surface.
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-background py-10">
+    <div className="dark min-h-screen flex items-center justify-center relative overflow-hidden bg-background text-foreground py-10">
       {/* The paper street at night, the same one as staysocial.ca. A still, anchored to the bottom; the sign-in card is the signboard. */}
       <img
         src={streetNight}

@@ -6,31 +6,36 @@
 
 @layer base {
   :root {
-    /* Light Harbour palette, kept as the fallback. The app runs with class="dark" on <html> (index.html),
-       so the street tokens in .dark below are what people see. Remove that class to go back to light. */
+    /* Stay Social street look, light working surface (Corey, Dec 3 2026: the lighter screen reads better; keep the
+       street's colours in the shades). White page, paper-cream edges, night-blue ink and sidebar, teal actions,
+       window gold for small labels. The full night version is the .dark block below (class="dark" on <html>). */
     --background: 0 0% 100%;
-    --foreground: 209 32.5% 15.1%;
+    --foreground: 198 62.7% 11.6%;
 
     --card: 0 0% 100%;
-    --card-foreground: 209 32.5% 15.1%;
+    --card-foreground: 198 62.7% 11.6%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 209 32.5% 15.1%;
+    --popover-foreground: 198 62.7% 11.6%;
 
     --primary: 180 63.3% 33.1%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 41 38.9% 85.9%;
-    --secondary-foreground: 209 32.5% 15.1%;
+    --secondary-foreground: 198 62.7% 11.6%;
 
     --muted: 41 38.9% 85.9%;
-    --muted-foreground: 210 12.9% 33.3%;
+    --muted-foreground: 197 24% 32%;
 
     --accent: 171 37.3% 90%;
     --accent-foreground: 180 65.4% 26.1%;
 
     --coral: 7 77.5% 60%;
     --coral-foreground: 0 0% 100%;
+
+    /* Gold dark enough to read as small text on white; the lit-window gold is in .dark. */
+    --gold: 35 62% 38%;
+    --gold-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
@@ -50,13 +55,14 @@
 
     --radius: 0.75rem;
 
-    --sidebar-background: 209 32.5% 15.1%;
+    /* The sidebar is the street at night on every screen. */
+    --sidebar-background: 198 62.7% 11.6%;
     --sidebar-foreground: 40 44.7% 90.8%;
     --sidebar-primary: 177 47.9% 47.5%;
-    --sidebar-primary-foreground: 209 32.5% 15.1%;
-    --sidebar-accent: 210 24.4% 20%;
+    --sidebar-primary-foreground: 197 66.7% 8.2%;
+    --sidebar-accent: 197 57.4% 18.4%;
     --sidebar-accent-foreground: 40 44.7% 90.8%;
-    --sidebar-border: 209 20% 22.5%;
+    --sidebar-border: 196 47.8% 26.3%;
     --sidebar-ring: 177 47.9% 47.5%;
   }
 
