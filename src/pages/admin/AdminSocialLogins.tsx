@@ -51,7 +51,7 @@ const PLATFORM_COLORS: Record<string, string> = {
   facebook:  "bg-blue-50 text-blue-700",
   linkedin:  "bg-sky-50 text-sky-700",
   google:    "bg-red-50 text-red-700",
-  tiktok:    "bg-gray-50 text-gray-700",
+  tiktok:    "bg-muted text-foreground",
   other:     "bg-slate-50 text-slate-700",
 };
 
@@ -123,17 +123,17 @@ function LoginRow({ login }: { login: AdminLogin }) {
   return (
     <>
       <tr
-        className="border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition-colors"
+        className="border-b border-border hover:bg-accent cursor-pointer transition-colors"
         onClick={() => setExpanded(!expanded)}
       >
-        <td className="px-4 py-3 text-sm font-medium text-gray-900">{login.client_name}</td>
+        <td className="px-4 py-3 text-sm font-medium text-foreground">{login.client_name}</td>
         <td className="px-4 py-3">
-          <Badge className={`text-xs font-medium ${PLATFORM_COLORS[login.platform] ?? "bg-gray-50 text-gray-700"}`}>
+          <Badge className={`text-xs font-medium ${PLATFORM_COLORS[login.platform] ?? "bg-muted text-foreground"}`}>
             {PLATFORM_LABELS[login.platform] ?? login.platform}
           </Badge>
         </td>
-        <td className="px-4 py-3 text-sm text-gray-700 font-mono">
-          {login.username || <span className="text-gray-400 italic font-sans">not set</span>}
+        <td className="px-4 py-3 text-sm text-foreground font-mono">
+          {login.username || <span className="text-muted-foreground italic font-sans">not set</span>}
         </td>
         <td className="px-4 py-3">
           {login.has_password ? (
@@ -141,26 +141,26 @@ function LoginRow({ login }: { login: AdminLogin }) {
               <Shield className="h-3.5 w-3.5" /> Stored
             </span>
           ) : (
-            <span className="text-xs text-gray-400">None</span>
+            <span className="text-xs text-muted-foreground">None</span>
           )}
         </td>
-        <td className="px-4 py-3 text-xs text-gray-500">{formatDate(login.updated_at)}</td>
+        <td className="px-4 py-3 text-xs text-muted-foreground">{formatDate(login.updated_at)}</td>
         <td className="px-4 py-3 text-right">
           {expanded
-            ? <ChevronUp className="h-4 w-4 text-gray-400 ml-auto" />
-            : <ChevronDown className="h-4 w-4 text-gray-400 ml-auto" />
+            ? <ChevronUp className="h-4 w-4 text-muted-foreground ml-auto" />
+            : <ChevronDown className="h-4 w-4 text-muted-foreground ml-auto" />
           }
         </td>
       </tr>
 
       {expanded && (
-        <tr className="bg-gray-50 border-b border-gray-100">
+        <tr className="bg-muted border-b border-border">
           <td colSpan={6} className="px-4 py-3">
             <div className="flex items-center gap-3">
               <div className="flex-1">
-                <p className="text-xs text-gray-500 mb-0.5">Username</p>
-                <p className="text-sm font-mono text-gray-900">
-                  {login.username || <span className="text-gray-400 italic font-sans text-xs">not set</span>}
+                <p className="text-xs text-muted-foreground mb-0.5">Username</p>
+                <p className="text-sm font-mono text-foreground">
+                  {login.username || <span className="text-muted-foreground italic font-sans text-xs">not set</span>}
                 </p>
               </div>
 
@@ -244,8 +244,8 @@ export default function AdminSocialLogins() {
       {/* Header */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Social Logins</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-foreground">Social Logins</h1>
+          <p className="text-sm text-muted-foreground mt-1">
             {logins.length} credential records — passwords encrypted at rest
           </p>
         </div>
@@ -263,7 +263,7 @@ export default function AdminSocialLogins() {
       {/* Filters */}
       <div className="flex items-center gap-3 flex-wrap">
         <div className="relative">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400" />
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
           <Input
             placeholder="Search client or username..."
             value={search}
@@ -284,14 +284,14 @@ export default function AdminSocialLogins() {
           </SelectContent>
         </Select>
 
-        <div className="flex items-center gap-1.5 border border-gray-200 rounded-lg p-0.5 h-9">
-          <Filter className="h-3.5 w-3.5 text-gray-400 ml-1.5" />
+        <div className="flex items-center gap-1.5 border border-border rounded-lg p-0.5 h-9">
+          <Filter className="h-3.5 w-3.5 text-muted-foreground ml-1.5" />
           {(["all", "complete", "missing"] as const).map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
               className={`px-2.5 py-1 rounded text-xs font-medium capitalize transition-colors ${
-                filter === f ? "bg-gray-900 text-white" : "text-gray-500 hover:text-gray-900"
+                filter === f ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {f}
@@ -299,27 +299,27 @@ export default function AdminSocialLogins() {
           ))}
         </div>
 
-        <span className="text-xs text-gray-400 ml-auto">{filtered.length} records</span>
+        <span className="text-xs text-muted-foreground ml-auto">{filtered.length} records</span>
       </div>
 
       {/* Table */}
-      <div className="rounded-xl border border-gray-200 overflow-hidden bg-white">
+      <div className="rounded-xl border border-border overflow-hidden bg-card">
         <table className="w-full text-left">
           <thead>
-            <tr className="border-b border-gray-200 bg-gray-50">
+            <tr className="border-b border-border bg-muted">
               <th
-                className="px-4 py-3 text-xs font-semibold text-gray-500 cursor-pointer select-none hover:text-gray-900"
+                className="px-4 py-3 text-xs font-semibold text-muted-foreground cursor-pointer select-none hover:text-foreground"
                 onClick={() => toggleSort("client_name")}
               >
                 <span className="flex items-center gap-1">
                   Client <SortIcon field="client_name" />
                 </span>
               </th>
-              <th className="px-4 py-3 text-xs font-semibold text-gray-500">Platform</th>
-              <th className="px-4 py-3 text-xs font-semibold text-gray-500">Username</th>
-              <th className="px-4 py-3 text-xs font-semibold text-gray-500">Password</th>
+              <th className="px-4 py-3 text-xs font-semibold text-muted-foreground">Platform</th>
+              <th className="px-4 py-3 text-xs font-semibold text-muted-foreground">Username</th>
+              <th className="px-4 py-3 text-xs font-semibold text-muted-foreground">Password</th>
               <th
-                className="px-4 py-3 text-xs font-semibold text-gray-500 cursor-pointer select-none hover:text-gray-900"
+                className="px-4 py-3 text-xs font-semibold text-muted-foreground cursor-pointer select-none hover:text-foreground"
                 onClick={() => toggleSort("updated_at")}
               >
                 <span className="flex items-center gap-1">
@@ -332,7 +332,7 @@ export default function AdminSocialLogins() {
           <tbody>
             {isLoading ? (
               <tr>
-                <td colSpan={6} className="px-4 py-12 text-center text-sm text-gray-400">
+                <td colSpan={6} className="px-4 py-12 text-center text-sm text-muted-foreground">
                   Loading credentials...
                 </td>
               </tr>
@@ -340,12 +340,12 @@ export default function AdminSocialLogins() {
               <tr>
                 <td colSpan={6} className="px-4 py-12 text-center">
                   <p className="text-sm text-red-500 font-medium">Failed to load credentials</p>
-                  <p className="text-xs text-gray-400 mt-1">{(error as Error)?.message ?? "Unknown error"}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{(error as Error)?.message ?? "Unknown error"}</p>
                 </td>
               </tr>
             ) : filtered.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-12 text-center text-sm text-gray-400">
+                <td colSpan={6} className="px-4 py-12 text-center text-sm text-muted-foreground">
                   No records found
                 </td>
               </tr>
