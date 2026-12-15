@@ -16,6 +16,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar as CalendarWidget } from "@/components/ui/calendar";
 import { CheckCircle2, Clock, ExternalLink, FileText, Pencil, Send, Calendar, Image as ImageIcon, Trash2 } from "lucide-react";
 import ImageLightbox from "@/components/ImageLightbox";
+import MediaThumb from "@/components/MediaThumb";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import ApprovalActions from "@/components/ApprovalActions";
@@ -59,7 +60,7 @@ export default function WorkflowCardDialog({ post, open, onOpenChange, ssUsers }
   const [reqType, setReqType] = useState("");
   const [reqPriority, setReqPriority] = useState("");
   const [reqStatus, setReqStatus] = useState("");
-  const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
 
   const isEmail = contentType === "email_campaign";
@@ -304,10 +305,11 @@ export default function WorkflowCardDialog({ post, open, onOpenChange, ssUsers }
               {imagesToShow.map((url: string, i: number) => (
                 <button
                   key={i}
-                  className="aspect-video bg-muted rounded-lg overflow-hidden hover:opacity-90 transition-opacity w-full"
-                  onClick={() => setLightboxUrl(url)}
+                  className="relative aspect-video bg-muted rounded-lg overflow-hidden hover:opacity-90 transition-opacity w-full"
+                  onClick={() => setLightboxIndex(i)}
+                  aria-label={`View attachment ${i + 1} of ${imagesToShow.length} full size`}
                 >
-                  <img src={url} alt="" className="w-full h-full object-cover" />
+                  <MediaThumb url={url} className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
@@ -674,9 +676,10 @@ export default function WorkflowCardDialog({ post, open, onOpenChange, ssUsers }
     </AlertDialog>
 
     <ImageLightbox
-      open={!!lightboxUrl}
-      onOpenChange={(o) => { if (!o) setLightboxUrl(null); }}
-      imageUrl={lightboxUrl}
+      open={lightboxIndex !== null}
+      onOpenChange={(o) => { if (!o) setLightboxIndex(null); }}
+      items={imagesToShow.map((url) => ({ url }))}
+      startIndex={lightboxIndex ?? 0}
     />
     </>
   );

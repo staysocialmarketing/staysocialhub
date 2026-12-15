@@ -20,6 +20,8 @@ import { toast } from "sonner";
 import { format, isToday, startOfDay, subDays } from "date-fns";
 import { cn } from "@/lib/utils";
 import { compressImage, getPostThumbnail } from "@/lib/imageUtils";
+import { getPostMedia } from "@/lib/media";
+import MediaThumb from "@/components/MediaThumb";
 import type { Database } from "@/integrations/supabase/types";
 import WorkflowCardDialog from "@/components/WorkflowCardDialog";
 import { PlatformBadges } from "@/components/PlatformBadge";
@@ -396,8 +398,8 @@ export default function Workflow() {
           onClick={() => setSelectedPost(post)}
         >
           {getPostThumbnail(post) && (
-            <div className="aspect-video bg-muted rounded-xl overflow-hidden">
-              <img src={getPostThumbnail(post)!} alt="" className="w-full h-full object-cover" />
+            <div className="relative aspect-video bg-muted rounded-xl overflow-hidden">
+              <MediaThumb url={getPostThumbnail(post)!} count={getPostMedia(post).length} className="w-full h-full object-cover" />
             </div>
           )}
           {!getPostThumbnail(post) && ct && (
