@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { PostThumb } from "@/components/MediaThumb";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -132,8 +133,8 @@ export default function CalendarView({ posts }: CalendarViewProps) {
                 >
                   <CardContent className="p-3 space-y-2">
                     {getPostThumbnail(post) ? (
-                      <div className="aspect-video bg-muted rounded overflow-hidden">
-                        <img src={getPostThumbnail(post)!} alt="" className="w-full h-full object-cover" />
+                      <div className="relative aspect-video bg-muted rounded overflow-hidden">
+                        <PostThumb post={post} className="w-full h-full object-cover" />
                       </div>
                     ) : (
                       <div className="aspect-video bg-muted rounded flex items-center justify-center">

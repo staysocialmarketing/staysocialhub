@@ -19,7 +19,7 @@ import ApprovalActions from "@/components/ApprovalActions";
 import ApprovalBatchManager from "@/components/ApprovalBatchManager";
 import { getStatusesForAdminColumn } from "@/lib/workflowUtils";
 import ImageLightbox from "@/components/ImageLightbox";
-import MediaThumb from "@/components/MediaThumb";
+import { PostThumb } from "@/components/MediaThumb";
 import { getPostMedia } from "@/lib/media";
 import { PlatformBadges } from "@/components/PlatformBadge";
 import { toast } from "sonner";
@@ -69,7 +69,7 @@ function PostCard({ post, onClick, showClient = false, children }: {
                 onClick={(e) => { e.stopPropagation(); setLightboxOpen(true); }}
                 aria-label={media.length > 1 ? `View all ${media.length} attachments` : "View full size"}
               >
-                <MediaThumb url={thumbnailUrl} count={media.length} className="w-full h-full object-cover" />
+                <PostThumb post={post} className="w-full h-full object-cover" />
               </button>
             ) : (
               <div className="aspect-video bg-muted/50 rounded-xl flex items-center justify-center">

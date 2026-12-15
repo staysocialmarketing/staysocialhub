@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { PostThumb } from "@/components/MediaThumb";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -284,7 +285,7 @@ export default function DesignerDashboard() {
                   onClick={() => navigate(`/workflow`)}
                 >
                   {thumb ? (
-                    <img src={thumb} alt="" className="h-10 w-10 rounded-lg object-cover shrink-0 bg-muted" />
+                    <PostThumb post={post} small box="h-10 w-10 rounded-lg shrink-0 bg-muted" className="h-full w-full object-cover" />
                   ) : (
                     <div className="h-10 w-10 rounded-lg bg-muted shrink-0 flex items-center justify-center">
                       <Palette className="h-4 w-4 text-muted-foreground" />
@@ -326,7 +327,7 @@ export default function DesignerDashboard() {
                   onClick={() => navigate(`/approvals/${post.id}`)}
                 >
                   {thumb ? (
-                    <img src={thumb} alt="" className="h-10 w-10 rounded-lg object-cover shrink-0 bg-muted" />
+                    <PostThumb post={post} small box="h-10 w-10 rounded-lg shrink-0 bg-muted" className="h-full w-full object-cover" />
                   ) : (
                     <div className="h-10 w-10 rounded-lg bg-muted shrink-0 flex items-center justify-center">
                       <CheckCircle2 className="h-4 w-4 text-muted-foreground" />

@@ -1,5 +1,6 @@
 
 import { useState, useRef, useCallback, useMemo } from "react";
+import { PostThumb } from "@/components/MediaThumb";
 import { SSAdminDashboard } from "@/components/dashboard/SSAdminDashboard";
 import DesignerDashboard from "@/components/dashboard/DesignerDashboard";
 import { useAuth } from "@/contexts/AuthContext";
@@ -272,7 +273,7 @@ function WorkQueueDashboard() {
               return (
                 <div key={post.id} className="flex items-center gap-3 px-4 py-3 hover:bg-muted/30 transition-colors">
                   {thumb ? (
-                    <img src={thumb} alt="" className="h-9 w-12 rounded-md object-cover shrink-0 bg-muted" />
+                    <PostThumb post={post} small box="h-9 w-12 rounded-md shrink-0 bg-muted" className="h-full w-full object-cover" />
                   ) : (
                     <div className="h-9 w-12 rounded-md bg-muted shrink-0 flex items-center justify-center">
                       <FileEdit className="h-4 w-4 text-muted-foreground" />
@@ -707,9 +708,9 @@ function ClientDashboard() {
               const platforms = post.platform ? post.platform.split(",").map((p: string) => p.trim()).filter(Boolean) : [];
               return (
                 <div key={post.id} className="card-elevated flex-shrink-0 w-52 snap-start flex flex-col overflow-hidden">
-                  <div className="h-28 bg-muted flex items-center justify-center overflow-hidden">
+                  <div className="relative h-28 bg-muted flex items-center justify-center overflow-hidden">
                     {thumb
-                      ? <img src={thumb} alt="" className="w-full h-full object-cover" />
+                      ? <PostThumb post={post} className="w-full h-full object-cover" />
                       : <CheckSquare className="h-8 w-8 text-muted-foreground/30" />
                     }
                   </div>

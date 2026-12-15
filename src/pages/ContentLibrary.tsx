@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { PostThumb } from "@/components/MediaThumb";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -194,11 +195,7 @@ export default function ContentLibrary() {
             <div key={post.id} className="card-elevated overflow-hidden cursor-pointer hover:shadow-lifted transition-all group" onClick={() => navigate(`/approvals/${post.id}`)}>
               <AspectRatio ratio={1}>
                 {(getPostThumbnail(post) || post.creative_url) ? (
-                  isVideo(post.creative_url) ? (
-                    <div className="w-full h-full bg-muted/30 flex items-center justify-center"><Film className="h-10 w-10 text-muted-foreground/30" /></div>
-                  ) : (
-                    <img src={getPostThumbnail(post)!} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                  )
+                  <PostThumb post={post} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 ) : (
                   <div className="w-full h-full bg-muted/30 flex items-center justify-center"><ImageIcon className="h-10 w-10 text-muted-foreground/30" /></div>
                 )}

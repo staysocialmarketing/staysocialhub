@@ -13,8 +13,7 @@ import { Clock, RotateCcw, AlertCircle } from "lucide-react";
 import { format, startOfDay, isToday } from "date-fns";
 import { cn } from "@/lib/utils";
 import { getPostThumbnail } from "@/lib/imageUtils";
-import { getPostMedia } from "@/lib/media";
-import MediaThumb from "@/components/MediaThumb";
+import { PostThumb } from "@/components/MediaThumb";
 import {
   CLIENT_PIPELINE_COLUMNS,
   getStatusesForClientColumn,
@@ -60,7 +59,7 @@ function PipelineCard({
       >
         {getPostThumbnail(post) && (
           <div className="relative aspect-video bg-muted rounded-xl overflow-hidden">
-            <MediaThumb url={getPostThumbnail(post)!} count={getPostMedia(post).length} className="w-full h-full object-cover" />
+            <PostThumb post={post} className="w-full h-full object-cover" />
           </div>
         )}
 

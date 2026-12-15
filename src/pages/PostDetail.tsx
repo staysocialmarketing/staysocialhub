@@ -806,7 +806,7 @@ export default function PostDetail() {
                 )
               ) : post.creative_url ? (
                 /* Legacy single image — not yet in post_images */
-                <img src={post.creative_url} alt="" className="w-full rounded-lg object-contain max-h-[500px]" />
+                <MediaThumb url={post.creative_url} box="rounded-lg" className="w-full rounded-lg object-contain max-h-[500px]" />
               ) : isSSRole ? (
                 <label className="block cursor-pointer">
                   <input
@@ -1148,9 +1148,9 @@ export default function PostDetail() {
                 <div className="space-y-3">
                   {versions.map((v: any) => (
                     <div key={v.id} className="flex items-start gap-3 p-2 rounded-md hover:bg-muted/50 cursor-pointer" onClick={() => setLightboxVersion(v)}>
-                      <div className="h-12 w-12 rounded bg-muted flex items-center justify-center shrink-0 overflow-hidden">
+                      <div className="relative h-12 w-12 rounded bg-muted flex items-center justify-center shrink-0 overflow-hidden">
                         {v.creative_url ? (
-                          <img src={v.creative_url} alt="" className="h-12 w-12 object-cover" />
+                          <MediaThumb url={v.creative_url} small className="h-12 w-12 object-cover" />
                         ) : (
                           <ImageIcon className="h-4 w-4 text-muted-foreground/40" />
                         )}
