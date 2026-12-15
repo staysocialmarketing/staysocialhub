@@ -28,6 +28,7 @@ import { cn } from "@/lib/utils";
 import { PlatformBadge } from "@/components/PlatformBadge";
 import ApprovalActions from "@/components/ApprovalActions";
 import ImageLightbox from "@/components/ImageLightbox";
+import MediaThumb from "@/components/MediaThumb";
 import WorkflowCardDialog from "@/components/WorkflowCardDialog";
 
 type ApprovalType = Database["public"]["Enums"]["approval_type"];
@@ -84,7 +85,7 @@ export default function PostDetail() {
   const captionTextareaRef = useRef<HTMLTextAreaElement>(null);
 
   // Image lightbox / delete state
-  const [lightboxImage, setLightboxImage] = useState<PostImage | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [deleteImageDialog, setDeleteImageDialog] = useState<PostImage | null>(null);
 
   // Edit dialog state
@@ -701,15 +702,15 @@ export default function PostDetail() {
                         <button
                           type="button"
                           className={cn(
-                            "block w-full p-0 border-0 bg-transparent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg",
+                            "relative block w-full p-0 border-0 bg-transparent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg",
                             postImages.length === 1 ? "" : "aspect-square"
                           )}
-                          onClick={() => setLightboxImage(img)}
+                          onClick={() => setLightboxIndex(idx)}
                           aria-label={img.alt_text ? `View full size: ${img.alt_text}` : "View full size image"}
                         >
-                          <img
-                            src={img.url}
-                            alt={img.alt_text ?? ""}
+                          <MediaThumb
+                            url={img.url}
+                            alt={img.alt_text}
                             className={cn(
                               "rounded-lg object-cover w-full",
                               postImages.length === 1 ? "max-h-[500px] object-contain" : "aspect-square"
@@ -753,15 +754,15 @@ export default function PostDetail() {
                   >
                     <button
                       type="button"
-                      className="block w-full p-0 border-0 bg-transparent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
-                      onClick={() => setLightboxImage(postImages[Math.min(activeImageIdx, postImages.length - 1)])}
+                      className="relative block w-full p-0 border-0 bg-transparent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+                      onClick={() => setLightboxIndex(Math.min(activeImageIdx, postImages.length - 1))}
                       aria-label={postImages[Math.min(activeImageIdx, postImages.length - 1)]?.alt_text
                         ? `View full size: ${postImages[Math.min(activeImageIdx, postImages.length - 1)].alt_text}`
                         : "View full size image"}
                     >
-                      <img
-                        src={postImages[Math.min(activeImageIdx, postImages.length - 1)]?.url}
-                        alt={postImages[Math.min(activeImageIdx, postImages.length - 1)]?.alt_text ?? ""}
+                      <MediaThumb
+                        url={postImages[Math.min(activeImageIdx, postImages.length - 1)]?.url}
+                        alt={postImages[Math.min(activeImageIdx, postImages.length - 1)]?.alt_text}
                         className="w-full rounded-lg object-contain max-h-[500px]"
                       />
                     </button>
@@ -805,7 +806,7 @@ export default function PostDetail() {
                 )
               ) : post.creative_url ? (
                 /* Legacy single image — not yet in post_images */
-                <img src={post.creative_url} alt="" className="w-full rounded-lg object-contain max-h-[500px]" />
+                <MediaThumb url={post.creative_url} box="rounded-lg" className="w-full rounded-lg object-contain max-h-[500px]" />
               ) : isSSRole ? (
                 <label className="block cursor-pointer">
                   <input
@@ -1147,9 +1148,9 @@ export default function PostDetail() {
                 <div className="space-y-3">
                   {versions.map((v: any) => (
                     <div key={v.id} className="flex items-start gap-3 p-2 rounded-md hover:bg-muted/50 cursor-pointer" onClick={() => setLightboxVersion(v)}>
-                      <div className="h-12 w-12 rounded bg-muted flex items-center justify-center shrink-0 overflow-hidden">
+                      <div className="relative h-12 w-12 rounded bg-muted flex items-center justify-center shrink-0 overflow-hidden">
                         {v.creative_url ? (
-                          <img src={v.creative_url} alt="" className="h-12 w-12 object-cover" />
+                          <MediaThumb url={v.creative_url} small className="h-12 w-12 object-cover" />
                         ) : (
                           <ImageIcon className="h-4 w-4 text-muted-foreground/40" />
                         )}
@@ -1507,10 +1508,11 @@ export default function PostDetail() {
 
       {/* Post Image Lightbox */}
       <ImageLightbox
-        open={!!lightboxImage}
-        onOpenChange={(o) => { if (!o) setLightboxImage(null); }}
-        imageUrl={lightboxImage?.url ?? null}
-        imageAlt={lightboxImage?.alt_text ?? ""}
+        open={lightboxIndex !== null}
+        onOpenChange={(o) => { if (!o) setLightboxIndex(null); }}
+        items={postImages.map((img) => ({ url: img.url, alt: img.alt_text }))}
+        startIndex={lightboxIndex ?? 0}
+        onIndexChange={setActiveImageIdx}
       />
 
       {/* Delete Image Confirmation Dialog */}

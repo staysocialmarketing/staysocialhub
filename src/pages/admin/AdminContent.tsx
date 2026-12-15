@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PostThumb } from "@/components/MediaThumb";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -216,9 +217,9 @@ export default function AdminContent() {
         <div className="rounded-2xl bg-card shadow-soft divide-y divide-border/30">
           {posts.map((p: any) => (
             <div key={p.id} className="px-5 py-4 flex items-center gap-4 hover:bg-muted/10 transition-colors">
-              <div className="h-12 w-12 rounded-xl bg-muted flex items-center justify-center shrink-0 overflow-hidden">
+              <div className="relative h-12 w-12 rounded-xl bg-muted flex items-center justify-center shrink-0 overflow-hidden">
                 {getPostThumbnail(p) ? (
-                  <img src={getPostThumbnail(p)!} alt="" className="h-12 w-12 rounded-xl object-cover" />
+                  <PostThumb post={p} small className="h-12 w-12 rounded-xl object-cover" />
                 ) : (
                   <ImageIcon className="h-5 w-5 text-muted-foreground/40" />
                 )}

@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { PostThumb } from "@/components/MediaThumb";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -95,8 +96,8 @@ function ContentCard({ post, onClick }: { post: any; onClick: () => void }) {
   return (
     <div className="card-elevated overflow-hidden cursor-pointer hover:shadow-lifted transition-all group" onClick={onClick}>
       {getPostThumbnail(post) ? (
-        <div className="aspect-video bg-muted overflow-hidden">
-          <img src={getPostThumbnail(post)!} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        <div className="relative aspect-video bg-muted overflow-hidden">
+          <PostThumb post={post} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
         </div>
       ) : (
         <div className="aspect-video bg-muted/30 flex items-center justify-center">
@@ -415,8 +416,8 @@ function ListTab({ posts, onPostClick, isSSRole }: { posts: any[]; onPostClick: 
             <TableRow key={post.id} className="cursor-pointer border-border/15 hover:bg-muted/20 transition-colors" onClick={() => onPostClick(post.id)}>
               <TableCell className="py-2">
                 {getPostThumbnail(post) ? (
-                  <div className="h-9 w-9 rounded-xl overflow-hidden bg-muted">
-                    <img src={getPostThumbnail(post)!} alt="" className="h-full w-full object-cover" />
+                  <div className="relative h-9 w-9 rounded-xl overflow-hidden bg-muted">
+                    <PostThumb post={post} small className="h-full w-full object-cover" />
                   </div>
                 ) : (
                   <div className="h-9 w-9 rounded-xl bg-muted/30 flex items-center justify-center">

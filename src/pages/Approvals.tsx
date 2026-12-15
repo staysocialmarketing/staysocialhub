@@ -19,6 +19,8 @@ import ApprovalActions from "@/components/ApprovalActions";
 import ApprovalBatchManager from "@/components/ApprovalBatchManager";
 import { getStatusesForAdminColumn } from "@/lib/workflowUtils";
 import ImageLightbox from "@/components/ImageLightbox";
+import { PostThumb } from "@/components/MediaThumb";
+import { getPostMedia } from "@/lib/media";
 import { PlatformBadges } from "@/components/PlatformBadge";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -49,7 +51,8 @@ function PostCard({ post, onClick, showClient = false, children }: {
   const isEmail = post.content_type === "email_campaign";
   const isCoreyReview = post.status_column === "corey_review";
   const thumbnailUrl = getPostThumbnail(post);
-  const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
+  const media = getPostMedia(post);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   return (
     <div className="space-y-1.5">
       <Tooltip>
@@ -62,10 +65,11 @@ function PostCard({ post, onClick, showClient = false, children }: {
             )}
             {thumbnailUrl ? (
               <button
-                className="aspect-video bg-muted rounded-xl overflow-hidden w-full hover:opacity-90 transition-opacity"
-                onClick={(e) => { e.stopPropagation(); setLightboxUrl(thumbnailUrl); }}
+                className="relative aspect-video bg-muted rounded-xl overflow-hidden w-full hover:opacity-90 transition-opacity"
+                onClick={(e) => { e.stopPropagation(); setLightboxOpen(true); }}
+                aria-label={media.length > 1 ? `View all ${media.length} attachments` : "View full size"}
               >
-                <img src={thumbnailUrl} alt="" className="w-full h-full object-cover" />
+                <PostThumb post={post} className="w-full h-full object-cover" />
               </button>
             ) : (
               <div className="aspect-video bg-muted/50 rounded-xl flex items-center justify-center">
@@ -113,9 +117,9 @@ function PostCard({ post, onClick, showClient = false, children }: {
       </Tooltip>
       {children}
       <ImageLightbox
-        open={!!lightboxUrl}
-        onOpenChange={(o) => { if (!o) setLightboxUrl(null); }}
-        imageUrl={lightboxUrl}
+        open={lightboxOpen}
+        onOpenChange={setLightboxOpen}
+        items={media}
       />
     </div>
   );

@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { PostThumb } from "@/components/MediaThumb";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -13,7 +14,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import ClientSelectWithCreate from "@/components/ClientSelectWithCreate";
 import { format } from "date-fns";
-import { ImageIcon, Film, FolderOpen, Archive, Trash2, Download, Link2, Mic, Search, X, Plus } from "lucide-react";
+import { ImageIcon, FolderOpen, Archive, Trash2, Download, Link2, Mic, Search, X, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { extractStoragePath, getPostThumbnail } from "@/lib/imageUtils";
 import { cn } from "@/lib/utils";
@@ -323,10 +324,8 @@ export default function AdminMedia() {
                             <Mic className="h-10 w-10 text-primary/40" />
                             <audio src={post.creative_url} controls className="w-full max-w-[90%]" onClick={(e) => e.stopPropagation()} />
                           </div>
-                        ) : isVideo(post.creative_url) ? (
-                          <div className="w-full h-full bg-muted/20 flex items-center justify-center"><Film className="h-10 w-10 text-muted-foreground/30" /></div>
                         ) : (
-                          <img src={getPostThumbnail(post)!} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                          <PostThumb post={post} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                         )
                       ) : (
                         <div className="w-full h-full bg-muted/20 flex items-center justify-center"><ImageIcon className="h-10 w-10 text-muted-foreground/30" /></div>

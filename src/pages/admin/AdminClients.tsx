@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { PostThumb } from "@/components/MediaThumb";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -16,7 +17,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 
 const CLIENT_STATUS_LABEL: Record<string, string> = { active: "Active", on_hold: "On hold", archived: "Archived" };
 import { toast } from "sonner";
-import { Plus, Building2, Sparkles, FolderOpen, ListTodo, Lightbulb, MessageSquarePlus, Target, Image, Activity, ImageIcon, Film, Mic, Download, Link2, ExternalLink, User, ClipboardList, Brain, ChevronDown, ChevronRight, MapPin, Trash2 } from "lucide-react";
+import { Plus, Building2, Sparkles, FolderOpen, ListTodo, Lightbulb, MessageSquarePlus, Target, Image, Activity, ImageIcon, Mic, Download, Link2, ExternalLink, User, ClipboardList, Brain, ChevronDown, ChevronRight, MapPin, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { format } from "date-fns";
 import { ActivityTimeline } from "@/components/activity/ActivityTimeline";
@@ -38,10 +39,6 @@ const PROVINCE_OPTIONS = ["Nova Scotia", "Ontario", "Newfoundland", "Manitoba"];
 function isVoiceNote(url: string | null) {
   if (!url) return false;
   return /voice-notes\/.*\.webm$/i.test(url) || /voice-\d+\.webm$/i.test(url);
-}
-function isVideo(url: string | null) {
-  if (!url) return false;
-  return /\.(mp4|mov|webm|avi)$/i.test(url) && !isVoiceNote(url);
 }
 
 export default function AdminClients() {
@@ -662,10 +659,8 @@ export default function AdminClients() {
                           <Mic className="h-8 w-8 text-primary/50" />
                           <audio src={post.creative_url} controls className="w-full max-w-[90%]" onClick={(e) => e.stopPropagation()} />
                         </div>
-                      ) : isVideo(post.creative_url) ? (
-                        <div className="w-full h-full bg-muted flex items-center justify-center"><Film className="h-8 w-8 text-muted-foreground/50" /></div>
                       ) : (
-                        <img src={getPostThumbnail(post)!} alt={post.title} className="w-full h-full object-cover" />
+                        <PostThumb post={post} alt={post.title} className="w-full h-full object-cover" />
                       )
                     ) : (
                       <div className="w-full h-full bg-muted flex items-center justify-center"><ImageIcon className="h-8 w-8 text-muted-foreground/50" /></div>

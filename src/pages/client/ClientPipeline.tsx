@@ -13,6 +13,7 @@ import { Clock, RotateCcw, AlertCircle } from "lucide-react";
 import { format, startOfDay, isToday } from "date-fns";
 import { cn } from "@/lib/utils";
 import { getPostThumbnail } from "@/lib/imageUtils";
+import { PostThumb } from "@/components/MediaThumb";
 import {
   CLIENT_PIPELINE_COLUMNS,
   getStatusesForClientColumn,
@@ -57,8 +58,8 @@ function PipelineCard({
         onClick={() => navigate(`/approvals/${post.id}`)}
       >
         {getPostThumbnail(post) && (
-          <div className="aspect-video bg-muted rounded-xl overflow-hidden">
-            <img src={getPostThumbnail(post)!} alt="" className="w-full h-full object-cover" />
+          <div className="relative aspect-video bg-muted rounded-xl overflow-hidden">
+            <PostThumb post={post} className="w-full h-full object-cover" />
           </div>
         )}
 
